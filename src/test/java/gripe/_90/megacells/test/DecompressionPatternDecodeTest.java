@@ -37,7 +37,8 @@ public class DecompressionPatternDecodeTest {
         var ordinaryItem = new ItemStack(Items.STICK);
 
         assertThat(PatternDetailsHelper.isEncodedPattern(ordinaryItem)).isFalse();
-        assertThat(PatternDetailsHelper.decodePattern(AEItemKey.of(ordinaryItem), server.overworld())).isNull();
+        assertThat(PatternDetailsHelper.decodePattern(AEItemKey.of(ordinaryItem), server.overworld()))
+                .isNull();
     }
 
     @Test
@@ -47,6 +48,7 @@ public class DecompressionPatternDecodeTest {
                 MEGAComponents.ENCODED_DECOMPRESSION_PATTERN,
                 new DecompressionPattern.Encoded(ItemStack.EMPTY, new ItemStack(Items.IRON_INGOT)));
 
-        assertThat(PatternDetailsHelper.decodePattern(AEItemKey.of(malformed), server.overworld())).isNull();
+        assertThat(PatternDetailsHelper.decodePattern(AEItemKey.of(malformed), server.overworld()))
+                .isNull();
     }
 }

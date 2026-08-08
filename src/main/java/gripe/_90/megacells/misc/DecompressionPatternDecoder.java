@@ -17,8 +17,7 @@ public enum DecompressionPatternDecoder implements IPatternDetailsDecoder {
 
     @Override
     public boolean isEncodedPattern(ItemStack stack) {
-        return stack.is(MEGAItems.SKY_STEEL_INGOT.asItem())
-                && stack.has(MEGAComponents.ENCODED_DECOMPRESSION_PATTERN);
+        return stack.is(MEGAItems.SKY_STEEL_INGOT.asItem()) && stack.has(MEGAComponents.ENCODED_DECOMPRESSION_PATTERN);
     }
 
     @Nullable
