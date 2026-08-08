@@ -10,19 +10,30 @@ import appeng.api.crafting.IPatternDetailsDecoder;
 import appeng.api.stacks.AEItemKey;
 
 import gripe._90.megacells.definition.MEGAComponents;
+import gripe._90.megacells.definition.MEGAItems;
 
 public enum DecompressionPatternDecoder implements IPatternDetailsDecoder {
     INSTANCE;
 
     @Override
     public boolean isEncodedPattern(ItemStack stack) {
-        return stack.has(MEGAComponents.ENCODED_DECOMPRESSION_PATTERN);
+        return stack.is(MEGAItems.SKY_STEEL_INGOT.asItem())
+                && stack.has(MEGAComponents.ENCODED_DECOMPRESSION_PATTERN);
     }
 
     @Nullable
     @Override
     public IPatternDetails decodePattern(AEItemKey definition, Level level) {
-        var encoded = definition.getReadOnlyStack().get(MEGAComponents.ENCODED_DECOMPRESSION_PATTERN);
-        return encoded != null ? DecompressionPattern.decode(definition, encoded) : null;
+        var stack = definition.getReadOnlyStack();
+        if (!isEncodedPattern(stack)) {
+            return null;
+        }
+
+        var encoded = stack.get(MEGAComponents.ENCODED_DECOMPRESSION_PATTERN);
+        if (encoded == null || encoded.from().isEmpty() || encoded.to().isEmpty()) {
+            return null;
+        }
+
+        return DecompressionPattern.decode(definition, encoded);
     }
 }

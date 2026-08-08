@@ -22,5 +22,5 @@ jobs:
           java-version: 25
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Run issue 222 regression test
-        run: ./gradlew --no-daemon test --tests gripe._90.megacells.test.DecompressionPatternDecodeTest
+      - name: Run full build and tests
+        run: ./gradlew --no-daemon build
